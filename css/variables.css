@@ -1,0 +1,29 @@
+/* Variables de diseño — Verdulería Mily */
+:root {
+  --color-primary: #1B4332;
+  --color-primary-mid: #2D6A4F;
+  --color-primary-light: #40916C;
+  --color-mint-soft: #D8F3DC;
+  --color-mint-tint: #EDF6F0;
+  --color-accent: #E76F51;
+  --color-accent-hover: #D65A3C;
+  --color-whatsapp: #1F8A4C;
+  --color-whatsapp-hover: #176E3B;
+  --color-bg: #FAF8F5;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F3EFEA;
+  --color-text: #1E2923;
+  --color-text-muted: #52615A;
+  --color-border: #E2DDD5;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-pill: 999px;
+  --shadow-sm: 0 4px 14px rgba(27, 67, 50, 0.06);
+  --shadow-md: 0 10px 28px rgba(27, 67, 50, 0.10);
+  --shadow-lg: 0 18px 42px rgba(27, 67, 50, 0.14);
+  --transition-base: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}

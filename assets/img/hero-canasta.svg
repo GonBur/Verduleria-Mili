@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" width="640" height="520" role="img" aria-label="Ilustración de canasta con verduras frescas y sacos por mayor y menor de Mily">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D8F3DC" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#EDF6F0" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FAF8F5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="basketBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D4A373"/>
+      <stop offset="100%" stop-color="#A97142"/>
+    </linearGradient>
+    <linearGradient id="basketRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#BC8A5F"/>
+      <stop offset="50%" stop-color="#E6CCB2"/>
+      <stop offset="100%" stop-color="#B07D56"/>
+    </linearGradient>
+  </defs>
+  <circle cx="320" cy="265" r="240" fill="url(#bgGlow)"/>
+  <path d="M195 255 C150 185, 195 110, 265 145 C295 160, 285 225, 255 265 Z" fill="#2D6A4F"/>
+  <path d="M350 250 C365 160, 445 125, 480 185 C505 225, 455 270, 395 275 Z" fill="#40916C"/>
+  <circle cx="276" cy="247" r="42" fill="#E63946"/>
+  <ellipse cx="432" cy="245" rx="34" ry="54" fill="#F4D35E"/>
+  <rect x="328" y="226" width="62" height="68" rx="26" fill="#F4A261"/>
+  <path d="M135 275 H505 L468 425 C463 444, 446 456, 426 456 H214 C194 456, 177 444, 172 425 Z" fill="url(#basketBody)"/>
+  <rect x="122" y="260" width="396" height="26" rx="13" fill="url(#basketRim)"/>
+  <g transform="translate(380, 305) rotate(-6)">
+    <rect x="0" y="4" width="122" height="56" rx="10" fill="#FAF8F5" stroke="#D4A373" stroke-width="2"/>
+    <text x="61" y="33" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#1B4332">Mily</text>
+    <text x="61" y="49" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#2D6A4F">MAYOR Y MENOR</text>
+  </g>
+</svg>

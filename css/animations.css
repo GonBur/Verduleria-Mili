@@ -1,0 +1,446 @@
+/* Animaciones Avanzadas y Dinámicas — Mily Verdulería */
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1.5deg); }
+}
+
+@keyframes blobMorph {
+  0%, 100% { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; transform: translate(0, 0) scale(1); }
+  33% { border-radius: 70% 30% 46% 54% / 30% 29% 71% 70%; transform: translate(18px, -14px) scale(1.05); }
+  66% { border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%; transform: translate(-14px, 12px) scale(0.97); }
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(31, 138, 76, 0.6); }
+  70% { box-shadow: 0 0 0 18px rgba(31, 138, 76, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(31, 138, 76, 0); }
+}
+
+@keyframes badgePop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.5) rotate(-8deg); }
+  70% { transform: scale(0.88) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-130%) skewX(-22deg); }
+  100% { transform: translateX(280%) skewX(-22deg); }
+}
+
+@keyframes floatChip {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-8px) rotate(1.5deg); }
+}
+
+@keyframes orbitDot {
+  0% { transform: rotate(0deg) translateX(12px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(12px) rotate(-360deg); }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes cartItemSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Barra superior de progreso de lectura */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3.5px;
+  width: 0%;
+  background: linear-gradient(90deg, #2D6A4F, #74C69D, #E76F51);
+  background-size: 200% 100%;
+  animation: gradientShift 4s ease infinite;
+  z-index: 2100;
+  transition: width 70ms linear;
+}
+
+/* Subrayado animado en enlaces de navegación */
+.nav-link-mily {
+  position: relative;
+}
+.nav-link-mily::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 0;
+  height: 2.5px;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1), left 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link-mily:hover::after,
+.nav-link-mily:focus-visible::after {
+  width: 64%;
+  left: 18%;
+}
+
+/* Logo con micro-rebote al pasar el cursor */
+.navbar-brand img {
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.navbar-brand:hover img {
+  transform: scale(1.05) rotate(-1.5deg);
+}
+
+/* Blobs orgánicos animados en el Hero */
+.hero-section {
+  position: relative;
+  overflow: hidden;
+}
+.hero-ambient-blob {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(42px);
+  opacity: 0.55;
+  animation: blobMorph 14s ease-in-out infinite;
+}
+.hero-ambient-blob.blob-1 {
+  width: 340px;
+  height: 340px;
+  background: #B7E4C7;
+  top: -60px;
+  right: 6%;
+}
+.hero-ambient-blob.blob-2 {
+  width: 260px;
+  height: 260px;
+  background: #FDE2DA;
+  bottom: -40px;
+  left: 4%;
+  animation-delay: -5s;
+}
+.hero-section > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Ilustración Hero flotante + chips */
+.hero-illustration {
+  animation: gentleFloat 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-visual-stage {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.hero-float-chip {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 0.52rem 1rem;
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  z-index: 2;
+  animation: floatChip 4s ease-in-out infinite;
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+.hero-float-chip:hover {
+  transform: scale(1.06);
+  box-shadow: var(--shadow-lg);
+}
+.hero-float-chip.chip-top {
+  top: 8%;
+  left: 0%;
+  animation-delay: 0s;
+}
+.hero-float-chip.chip-bottom {
+  bottom: 10%;
+  right: 0%;
+  animation-delay: 1.5s;
+}
+.hero-float-chip.chip-mid {
+  top: 48%;
+  right: -2%;
+  animation-delay: 0.8s;
+}
+
+/* Entrada escalonada en Hero */
+.hero-eyebrow {
+  animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-title {
+  animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+.hero-subtitle {
+  animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+.hero-cta-group {
+  animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+.hero-pillars {
+  animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+}
+
+/* Cinta deslizante infinita (Marquee) de productos y precios */
+.fresh-marquee-strip {
+  background: linear-gradient(90deg, #1B4332, #2D6A4F, #1B4332);
+  color: #FAF8F5;
+  overflow: hidden;
+  padding: 0.68rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  position: relative;
+}
+.fresh-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+.fresh-marquee-strip:hover .fresh-marquee-track {
+  animation-play-state: paused;
+}
+.fresh-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0 1.6rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.fresh-marquee-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #95D5B2;
+}
+
+/* Brillo dinámico en botones principales y WhatsApp */
+.btn-mily-primary,
+.btn-whatsapp,
+.btn-add-product {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-mily-primary::after,
+.btn-whatsapp::after,
+.btn-add-product::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transform: translateX(-130%) skewX(-22deg);
+  pointer-events: none;
+}
+
+.btn-mily-primary:hover::after,
+.btn-whatsapp:hover::after,
+.btn-add-product:hover::after {
+  animation: shimmerSweep 0.72s ease forwards;
+}
+
+/* Botón flotante WhatsApp con onda expansiva y rotación al hover */
+.floating-whatsapp {
+  animation: pulseRing 2.2s infinite;
+}
+.floating-whatsapp:hover {
+  transform: scale(1.12) rotate(8deg);
+}
+
+/* Pop del contador del carrito y sacudida del botón */
+.cart-badge-count.is-popping {
+  animation: badgePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.btn-cart-trigger.is-bumping {
+  transform: scale(1.06);
+  border-color: var(--color-accent);
+}
+
+/* Partícula voladora al carrito */
+.fly-to-cart-dot {
+  position: fixed;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #74C69D, #1B4332);
+  border: 2px solid #fff;
+  box-shadow: 0 6px 16px rgba(27, 67, 50, 0.35);
+  pointer-events: none;
+  z-index: 3000;
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1), opacity 620ms ease;
+}
+
+/* Pills de categoría con rebote */
+.category-pill {
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+}
+.category-pill:hover {
+  transform: translateY(-2px);
+}
+.category-pill.active {
+  transform: scale(1.04);
+  box-shadow: 0 6px 16px rgba(27, 67, 50, 0.18);
+}
+
+/* Tarjetas de productos con entrada escalonada, inclinación 3D suave y destello */
+.product-card {
+  animation: cardEnter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.product-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 28%, rgba(255, 255, 255, 0.38) 50%, transparent 72%);
+  transform: translateX(-125%);
+  transition: transform 0.68s ease;
+  pointer-events: none;
+}
+
+.product-card:hover .product-media::after {
+  transform: translateX(125%);
+}
+
+.product-badge {
+  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.product-card:hover .product-badge {
+  transform: scale(1.06) translateY(-1px);
+}
+
+/* Micro-interacciones en pilares, pasos, sobre Mily y acordeón */
+.hero-pillar-item,
+.step-card,
+.about-highlight-box,
+.accordion-mily .accordion-item {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease, border-color 280ms ease, background-color 280ms ease;
+}
+
+.hero-pillar-item:hover {
+  transform: translateY(-4px);
+}
+.hero-pillar-item:hover .hero-pillar-icon {
+  transform: scale(1.12) rotate(-6deg);
+  background-color: var(--color-primary);
+  color: #fff;
+}
+.hero-pillar-icon {
+  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 250ms ease, color 250ms ease;
+}
+
+.step-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: #B7D4C5;
+}
+.step-card:hover .step-number {
+  transform: scale(1.14) rotate(-6deg);
+  background-color: var(--color-accent);
+}
+.step-number {
+  transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 250ms ease;
+}
+
+.about-card {
+  background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 50%, #1B4332 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 10s ease infinite;
+}
+.about-highlight-box:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.accordion-mily .accordion-item:hover {
+  transform: translateX(4px);
+  border-color: #B7D4C5;
+}
+
+/* Ítems del carrito animados */
+.cart-item-row {
+  animation: cartItemSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Reveal al hacer scroll: SOLO oculta si JS activó .has-scroll-reveal */
+body.has-scroll-reveal .scroll-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.has-scroll-reveal .scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 575.98px) {
+  .hero-float-chip {
+    font-size: 0.72rem;
+    padding: 0.36rem 0.72rem;
+  }
+  .hero-float-chip.chip-top { top: 4%; left: 0; }
+  .hero-float-chip.chip-bottom { bottom: 6%; right: 0; }
+  .hero-float-chip.chip-mid { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  body.has-scroll-reveal .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
