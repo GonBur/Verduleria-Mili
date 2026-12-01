@@ -3,18 +3,18 @@
 'use strict';
 
 const STORE_CONFIG = {
-  nombreComercial: 'Mily',
+  nombreComercial: 'Verdulería Jiménez',
   eslogan: 'Verduras, tubérculos y hierbas frescas por mayor y menor en Sullana',
   monedaSimbolo: 'S/ ',
   monedaCodigo: 'PEN',
   decimales: 2,
-  whatsappNumero: '51977555420',
-  telefonoVisible: '+51 977 555 420',
-  emailContacto: 'pedidos@verduleria-mily.pe',
+  whatsappNumero: '51954238962',
+  telefonoVisible: '+51 954 238 962',
+  emailContacto: 'pedidos@verduleria-jimenez.pe',
   direccion: '4829+RH4, Av. Sánchez Cerro N° 100, Mz. A2 Sub Lt. A - Aa.Hh. Santa Teresita, Buenos Aires 250, Sullana 20102',
   horarioAtencion: 'Lunes a Domingo · Atención continua en Sullana',
   zonasReparto: [
-    { id: 'retiro', nombre: 'Retiro en puesto Mily (Santa Teresita, Sullana)', costo: 0 },
+    { id: 'retiro', nombre: 'Retiro en puesto Verdulería Jiménez (Santa Teresita, Sullana)', costo: 0 },
     { id: 'sullana-cercana', nombre: 'Reparto cercano en Sullana (Buenos Aires / Santa Teresita)', costo: 3.00 },
     { id: 'sullana-amplia', nombre: 'Reparto en otros sectores de Sullana', costo: 5.00 }
   ],
@@ -36,69 +36,75 @@ const CATEGORIES = [
 
 const PRODUCTS = [
   {
-    id: 'papa', nombre: 'Papa (Kilos y Sacos)', categoria: 'tuberculos', categoriaNombre: 'Papas, Camotes y Yuca',
-    descripcion: 'Venta por menor (S/ 4.00 el kilo) y por mayor en sacos completos para hogares, restaurantes y negocios.',
-    imagen: 'assets/img/productos/papa.jpg', alt: 'Papa fresca por kilo y por saco en Verdulería Mily Sullana',
-    etiqueta: 'S/ 4.00 / kg · Mayor/Menor', etiquetaTipo: 'temporada', destacado: 1,
+    id: 'papa', nombre: 'Papa (Kilos, Arroba y Sacos)', categoria: 'tuberculos', categoriaNombre: 'Papas, Camotes y Yuca',
+    descripcion: 'Papa fresca por menor (S/ 4.00 el kilo), por arroba (S/ 40.00) y por mayor en saco completo (S/ 160.00) para hogares, restaurantes y negocios.',
+    imagen: 'assets/img/productos/papa.jpg', alt: 'Papa fresca por kilo, arroba y saco en Verdulería Jiménez Sullana',
+    etiqueta: 'S/ 4.00 / kg · Arroba S/ 40 · Saco S/ 160', etiquetaTipo: 'temporada', destacado: 1,
     opciones: [
       { id: '1kg', etiqueta: '1 kg (Menor) - S/ 4.00', precio: 4.00 },
       { id: '5kg', etiqueta: '5 kg - S/ 20.00', precio: 20.00 },
-      { id: '10kg', etiqueta: '10 kg - S/ 40.00', precio: 40.00 },
-      { id: 'saco-50kg', etiqueta: 'Saco 50 kg (Cotizar mayor)', precio: 200.00 }
+      { id: 'arroba', etiqueta: '1 Arroba - S/ 40.00', precio: 40.00 },
+      { id: 'saco', etiqueta: '1 Saco (Mayor) - S/ 160.00', precio: 160.00 }
     ]
   },
   {
-    id: 'tomate', nombre: 'Tomate', categoria: 'verduras', categoriaNombre: 'Verduras y Hortalizas',
-    descripcion: 'Tomate fresco por kilo (S/ 3.00/kg) y pedidos por mayor para cocinas y comercios.',
-    imagen: 'assets/img/productos/tomate.jpg', alt: 'Tomate fresco por kilo en Verdulería Mily',
-    etiqueta: 'S/ 3.00 / kg', etiquetaTipo: 'temporada', destacado: 2,
+    id: 'tomate', nombre: 'Tomate (Kilos y Caja)', categoria: 'verduras', categoriaNombre: 'Verduras y Hortalizas',
+    descripcion: 'Tomate fresco por kilo (S/ 3.00/kg) y venta al por mayor por caja completa (S/ 55.00) para cocinas, restaurantes y comercios.',
+    imagen: 'assets/img/productos/tomate.jpg', alt: 'Tomate fresco por kilo y por caja en Verdulería Jiménez',
+    etiqueta: 'S/ 3.00 / kg · Caja S/ 55', etiquetaTipo: 'temporada', destacado: 2,
     opciones: [
       { id: '1kg', etiqueta: '1 kg - S/ 3.00', precio: 3.00 },
       { id: '500g', etiqueta: '500 g - S/ 1.50', precio: 1.50 },
-      { id: '5kg', etiqueta: '5 kg (Mayor) - S/ 15.00', precio: 15.00 }
+      { id: 'caja', etiqueta: '1 Caja (Mayor) - S/ 55.00', precio: 55.00 }
     ]
   },
   {
-    id: 'camote-blanco', nombre: 'Camote Blanco (Kilos y Sacos)', categoria: 'tuberculos', categoriaNombre: 'Papas, Camotes y Yuca',
-    descripcion: 'Camote blanco fresco a S/ 2.50 el kilo. Disponible por kilos al menor y por sacos al por mayor.',
-    imagen: 'assets/img/productos/camote-blanco.jpg', alt: 'Camote blanco fresco por kilo y saco',
-    etiqueta: 'S/ 2.50 / kg · Mayor/Menor', etiquetaTipo: 'temporada', destacado: 3,
+    id: 'camote-blanco', nombre: 'Camote Blanco (Kilos y Arroba)', categoria: 'tuberculos', categoriaNombre: 'Papas, Camotes y Yuca',
+    descripcion: 'Camote blanco fresco a S/ 2.50/kg, promoción desde 3 kg a S/ 6.00 (S/ 2.00/kg) y por mayor la arroba a S/ 24.00.',
+    imagen: 'assets/img/productos/camote-blanco.jpg', alt: 'Camote blanco fresco por kilo, promoción 3 kg y arroba',
+    etiqueta: '3 kg S/ 6 · Arroba S/ 24', etiquetaTipo: 'oferta', destacado: 3,
+    opciones: [
+      { id: '1kg', etiqueta: '1 kg (Menor) - S/ 2.50', precio: 2.50 },
+      { id: '3kg-promo', etiqueta: '3 kg (Promo desde 3 kg) - S/ 6.00', precio: 6.00 },
+      { id: 'arroba', etiqueta: '1 Arroba (Mayor) - S/ 24.00', precio: 24.00 }
+    ]
+  },
+  {
+    id: 'camote-morado', nombre: 'Camote Morado (Kilos y Arroba)', categoria: 'tuberculos', categoriaNombre: 'Papas, Camotes y Yuca',
+    descripcion: 'Camote morado fresco a S/ 2.50 el kilo y venta por mayor la arroba a S/ 28.00.',
+    imagen: 'assets/img/productos/camote-morado.jpg', alt: 'Camote morado fresco por kilo y arroba',
+    etiqueta: 'S/ 2.50 / kg · Arroba S/ 28', etiquetaTipo: 'temporada', destacado: 4,
     opciones: [
       { id: '1kg', etiqueta: '1 kg (Menor) - S/ 2.50', precio: 2.50 },
       { id: '5kg', etiqueta: '5 kg - S/ 12.50', precio: 12.50 },
-      { id: 'saco-50kg', etiqueta: 'Saco 50 kg (Mayor)', precio: 125.00 }
+      { id: 'arroba', etiqueta: '1 Arroba (Mayor) - S/ 28.00', precio: 28.00 }
     ]
   },
   {
-    id: 'camote-morado', nombre: 'Camote Morado (Kilos y Sacos)', categoria: 'tuberculos', categoriaNombre: 'Papas, Camotes y Yuca',
-    descripcion: 'Camote morado fresco a S/ 2.50 el kilo. Venta por kilos y por sacos enteros al por mayor.',
-    imagen: 'assets/img/productos/camote-morado.jpg', alt: 'Camote morado fresco por kilo y saco',
-    etiqueta: 'S/ 2.50 / kg · Mayor/Menor', etiquetaTipo: 'temporada', destacado: 4,
+    id: 'camote-amarillo', nombre: 'Camote Amarillo (Kilos y Arroba)', categoria: 'tuberculos', categoriaNombre: 'Papas, Camotes y Yuca',
+    descripcion: 'Camote amarillo dulce a S/ 2.00 el kilo y venta por mayor la arroba a S/ 24.00 para cevicherías y negocios.',
+    imagen: 'assets/img/productos/camote-amarillo.jpg', alt: 'Camote amarillo fresco por kilo y arroba',
+    etiqueta: 'S/ 2.00 / kg · Arroba S/ 24', etiquetaTipo: 'temporada', destacado: 5,
     opciones: [
-      { id: '1kg', etiqueta: '1 kg (Menor) - S/ 2.50', precio: 2.50 },
-      { id: '5kg', etiqueta: '5 kg - S/ 12.50', precio: 12.50 },
-      { id: 'saco-50kg', etiqueta: 'Saco 50 kg (Mayor)', precio: 125.00 }
+      { id: '1kg', etiqueta: '1 kg (Menor) - S/ 2.00', precio: 2.00 },
+      { id: '5kg', etiqueta: '5 kg - S/ 10.00', precio: 10.00 },
+      { id: 'arroba', etiqueta: '1 Arroba (Mayor) - S/ 24.00', precio: 24.00 }
     ]
   },
   {
-    id: 'camote-amarillo', nombre: 'Camote Amarillo (Kilos y Sacos)', categoria: 'tuberculos', categoriaNombre: 'Papas, Camotes y Yuca',
-    descripcion: 'Camote amarillo dulce a S/ 2.50 el kilo. Venta por menor y por sacos para cevicherías y negocios.',
-    imagen: 'assets/img/productos/camote-amarillo.jpg', alt: 'Camote amarillo fresco por kilo y saco',
-    etiqueta: 'S/ 2.50 / kg · Mayor/Menor', etiquetaTipo: 'temporada', destacado: 5,
-    opciones: [
-      { id: '1kg', etiqueta: '1 kg (Menor) - S/ 2.50', precio: 2.50 },
-      { id: '5kg', etiqueta: '5 kg - S/ 12.50', precio: 12.50 },
-      { id: 'saco-50kg', etiqueta: 'Saco 50 kg (Mayor)', precio: 125.00 }
-    ]
-  },
-  {
-    id: 'sacos-mayor-mix', nombre: 'Sacos al Por Mayor (Papas y Camotes)', categoria: 'mayor', categoriaNombre: 'Por Mayor y Sacos',
-    descripcion: 'Abastecimiento por sacos completos de papa (S/ 4.00/kg ref.) y camote blanco, morado o amarillo (S/ 2.50/kg ref.) para bodegas, restaurantes y familias.',
-    imagen: 'assets/img/productos/sacos-mayor.jpg', alt: 'Sacos de papas y camotes al por mayor en Mily',
+    id: 'sacos-mayor-mix', nombre: 'Por Mayor: Sacos, Arrobas, Cajas y Docenas', categoria: 'mayor', categoriaNombre: 'Por Mayor y Sacos',
+    descripcion: 'Abastecimiento al por mayor: saco de papa (S/ 160.00), arroba de papa (S/ 40.00), caja de tomate (S/ 55.00), arroba de camote blanco/amarillo (S/ 24.00), camote morado (S/ 28.00) y docenas de pimiento y pepinillo.',
+    imagen: 'assets/img/productos/sacos-mayor.jpg', alt: 'Sacos, arrobas, cajas y docenas al por mayor en Verdulería Jiménez',
     etiqueta: 'Venta por Mayor', etiquetaTipo: 'canasta', destacado: 6,
     opciones: [
-      { id: 'saco-camote-50', etiqueta: 'Saco Camote (~50 kg ref.)', precio: 125.00 },
-      { id: 'saco-papa-50', etiqueta: 'Saco Papa (~50 kg ref.)', precio: 200.00 }
+      { id: 'saco-papa', etiqueta: 'Saco de Papa (Mayor) - S/ 160.00', precio: 160.00 },
+      { id: 'arroba-papa', etiqueta: 'Arroba de Papa - S/ 40.00', precio: 40.00 },
+      { id: 'caja-tomate', etiqueta: 'Caja de Tomate - S/ 55.00', precio: 55.00 },
+      { id: 'arroba-camote-blanco', etiqueta: 'Arroba Camote Blanco - S/ 24.00', precio: 24.00 },
+      { id: 'arroba-camote-morado', etiqueta: 'Arroba Camote Morado - S/ 28.00', precio: 28.00 },
+      { id: 'arroba-camote-amarillo', etiqueta: 'Arroba Camote Amarillo - S/ 24.00', precio: 24.00 },
+      { id: 'docena-pimiento', etiqueta: 'Docena Pimiento (Mayor) - S/ 6.00', precio: 6.00 },
+      { id: 'docena-pepinillo', etiqueta: 'Docena Pepinillo (Mayor) - S/ 12.00', precio: 12.00 }
     ]
   },
   {
@@ -113,35 +119,36 @@ const PRODUCTS = [
     ]
   },
   {
-    id: 'pepinillo', nombre: 'Pepinillo', categoria: 'verduras', categoriaNombre: 'Verduras y Hortalizas',
-    descripcion: 'Pepinillo fresco y crocante a S/ 1.00 el kilo, por menor y por mayor.',
-    imagen: 'assets/img/productos/pepinillo.jpg', alt: 'Pepinillo fresco por kilo',
-    etiqueta: 'S/ 1.00 / kg', etiquetaTipo: 'oferta', destacado: 8,
+    id: 'pepinillo', nombre: 'Pepinillo (Kilos y Docena Mayor)', categoria: 'verduras', categoriaNombre: 'Verduras y Hortalizas',
+    descripcion: 'Pepinillo fresco y crocante a S/ 1.00 el kilo por menor, y precio mayorista por docena.',
+    imagen: 'assets/img/productos/pepinillo.jpg', alt: 'Pepinillo fresco por kilo y docena por mayor',
+    etiqueta: 'S/ 1.00 / kg · Docena Mayor', etiquetaTipo: 'oferta', destacado: 8,
     opciones: [
-      { id: '1kg', etiqueta: '1 kg - S/ 1.00', precio: 1.00 },
-      { id: '5kg', etiqueta: '5 kg - S/ 5.00', precio: 5.00 }
+      { id: '1kg', etiqueta: '1 kg (Menor) - S/ 1.00', precio: 1.00 },
+      { id: '5kg', etiqueta: '5 kg - S/ 5.00', precio: 5.00 },
+      { id: '12un-mayor', etiqueta: '1 Docena (Precio Mayorista) - S/ 12.00', precio: 12.00 }
     ]
   },
   {
-    id: 'pimiento', nombre: 'Pimiento', categoria: 'verduras', categoriaNombre: 'Verduras y Hortalizas',
-    descripcion: 'Pimiento fresco para saltados y guisos. Venta por unidad a S/ 0.50.',
-    imagen: 'assets/img/productos/pimiento.jpg', alt: 'Pimiento fresco por unidad',
-    etiqueta: 'S/ 0.50 / un.', etiquetaTipo: 'oferta', destacado: 9,
+    id: 'pimiento', nombre: 'Pimiento (Unidad y Docena Mayor)', categoria: 'verduras', categoriaNombre: 'Verduras y Hortalizas',
+    descripcion: 'Pimiento fresco para saltados y guisos. Venta por menor a S/ 0.50 la unidad y precio mayorista por docena.',
+    imagen: 'assets/img/productos/pimiento.jpg', alt: 'Pimiento fresco por unidad y docena por mayor',
+    etiqueta: 'S/ 0.50 / un. · Docena Mayor', etiquetaTipo: 'oferta', destacado: 9,
     opciones: [
       { id: '1un', etiqueta: '1 unidad (S/ 0.50)', precio: 0.50 },
-      { id: '2un', etiqueta: '2 unidades (S/ 1.00)', precio: 1.00 },
-      { id: '4un', etiqueta: '4 unidades (S/ 2.00)', precio: 2.00 }
+      { id: '4un', etiqueta: '4 unidades (S/ 2.00)', precio: 2.00 },
+      { id: '12un-mayor', etiqueta: '1 Docena (Precio Mayorista) - S/ 6.00', precio: 6.00 }
     ]
   },
   {
-    id: 'choclo', nombre: 'Choclo', categoria: 'zapallos', categoriaNombre: 'Zapallos y Choclos',
-    descripcion: 'Choclo tierno seleccionado. Precio por unidad a S/ 2.00 (disponible por menor y mayor).',
-    imagen: 'assets/img/productos/choclo.jpg', alt: 'Choclo fresco por unidad',
-    etiqueta: 'S/ 2.00 / un.', etiquetaTipo: 'temporada', destacado: 10,
+    id: 'choclo', nombre: 'Choclo (Cuartilla y Unidad)', categoria: 'zapallos', categoriaNombre: 'Zapallos y Choclos',
+    descripcion: 'Choclo tierno seleccionado. Venta al por mayor por cuartilla (25 unidades) a S/ 50.00 y por menor por unidad a S/ 2.00.',
+    imagen: 'assets/img/productos/choclo.jpg', alt: 'Choclo fresco por cuartilla de 25 unidades y por unidad',
+    etiqueta: 'Cuartilla (25 un.) S/ 50 · Un. S/ 2', etiquetaTipo: 'temporada', destacado: 10,
     opciones: [
-      { id: '1un', etiqueta: '1 unidad (S/ 2.00)', precio: 2.00 },
-      { id: '3un', etiqueta: '3 unidades (S/ 6.00)', precio: 6.00 },
-      { id: '12un', etiqueta: 'Docena (12 un.) - S/ 24.00', precio: 24.00 }
+      { id: 'cuartilla', etiqueta: '1 Cuartilla (25 unidades) - S/ 50.00', precio: 50.00 },
+      { id: '1un', etiqueta: '1 unidad (Menor) - S/ 2.00', precio: 2.00 },
+      { id: '12un', etiqueta: 'Docena (12 unidades) - S/ 24.00', precio: 24.00 }
     ]
   },
   {
